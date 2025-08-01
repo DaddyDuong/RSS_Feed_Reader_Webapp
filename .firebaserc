@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "staging": "celtic-defender-467215-m9",
+    "default": "celtic-defender-467215-m9"
+  },
+  "targets": {},
+  "etags": {}
+}

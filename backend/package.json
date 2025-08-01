@@ -1,0 +1,42 @@
+{
+  "name": "rss-reader-backend",
+  "version": "1.0.0",
+  "description": "Backend server for RSS Feed Reader using Koa.js",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node tests/runTests.js",
+    "test:db": "node tests/databaseTests.js",
+    "db:init": "node -e \"require('./src/config/databaseInitializer').initializeDatabase().then(() => console.log('Database initialized')).catch(console.error)\"",
+    "db:sample": "node -e \"require('./src/config/databaseInitializer').createSampleData().then(() => console.log('Sample data created')).catch(console.error)\"",
+    "db:cleanup": "node -e \"require('./src/config/databaseInitializer').cleanupDatabase().then(() => console.log('Database cleaned')).catch(console.error)\"",
+    "setup:check": "node setup-credentials.js",
+    "setup:env": "node setup-credentials.js --create-env"
+  },
+  "keywords": [
+    "rss",
+    "koa",
+    "nodejs",
+    "firebase",
+    "firestore"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "dotenv": "^17.2.1",
+    "firebase-admin": "^12.7.0",
+    "jsonwebtoken": "^9.0.2",
+    "koa": "^2.15.0",
+    "koa-bodyparser": "^4.4.1",
+    "koa-cors": "^0.0.16",
+    "koa-ratelimit": "^5.1.0",
+    "koa-router": "^12.0.1",
+    "node-fetch": "^3.3.2",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

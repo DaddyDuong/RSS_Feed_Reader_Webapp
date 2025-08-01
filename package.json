@@ -1,0 +1,58 @@
+{
+  "name": "rss-feed-reader-webapp",
+  "version": "1.0.0",
+  "description": "A modern RSS feed reader web application built with React and Firebase",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "functions"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:functions\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:functions": "cd functions && npm run serve",
+    "build": "npm run build:frontend && npm run build:functions",
+    "build:frontend": "cd frontend && npm run build",
+    "build:functions": "cd functions && npm run build",
+    "test": "npm run test:frontend && npm run test:functions",
+    "test:frontend": "cd frontend && npm run test",
+    "test:functions": "cd functions && npm test",
+    "lint": "npm run lint:frontend && npm run lint:functions",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:functions": "cd functions && npm run lint",
+    "deploy": "firebase deploy",
+    "logs": "firebase functions:log",
+    "emulators": "firebase emulators:start",
+    "clean": "npm run clean:frontend && npm run clean:functions",
+    "clean:frontend": "cd frontend && rm -rf node_modules dist",
+    "clean:functions": "cd functions && rm -rf node_modules lib",
+    "reinstall": "npm run clean && npm install",
+    "setup": "npm install && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "rss",
+    "feed-reader",
+    "react",
+    "firebase",
+    "webapp",
+    "javascript",
+    "typescript"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/rss-feed-reader-webapp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/rss-feed-reader-webapp/issues"
+  },
+  "homepage": "https://rss-reader-webapp.web.app"
+}
